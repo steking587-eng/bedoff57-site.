@@ -278,6 +278,14 @@ footer{padding:38px 0!important;letter-spacing:.05em}.scroll-progress{position:f
 .hero-photo img{animation:none!important;opacity:1!important;transform:none!important;will-change:auto!important}
 @media(prefers-reduced-motion:no-preference){.hero-photo img{transition:transform .8s ease,filter .5s ease!important}}
 
+
+/* PORTRAIT FIXE : AUCUNE ANIMATION AU CHARGEMENT */
+.hero-art{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}
+.hero-art:before{animation:none!important}
+.hero-photo img{animation:none!important;opacity:1!important;transform:none!important;transition:none!important;will-change:auto!important}
+.hero-art:hover{animation:none!important;transform:none!important}
+.hero-art:hover .hero-photo img{transform:none!important;filter:saturate(.78) contrast(1.1)!important}
+
 </style>
 </head>
 <body>
