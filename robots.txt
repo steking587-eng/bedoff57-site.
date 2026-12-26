@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://steking587-eng.github.io/bedoff57-site./sitemap.xml
+Sitemap: https://steking587-eng.github.io/bedoff57-site./sitemap-bedoff57.xml
