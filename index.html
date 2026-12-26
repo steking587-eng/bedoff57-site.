@@ -133,6 +133,53 @@ button.photo-gallery{width:100%;cursor:zoom-in;text-align:left;color:var(--ink)}
 @keyframes framePulse{0%,100%{border-color:rgba(255,255,255,.18)}50%{border-color:rgba(255,90,98,.42)}}
 @media(max-width:720px){.gallery-open{opacity:1;transform:none;top:14px;right:14px}.lightbox{padding:18px}.lightbox img{max-width:96vw;max-height:76vh}.lightbox-close{top:12px;right:12px}}
 @media(prefers-reduced-motion:reduce){.hero-art,.hero-art:before{animation:none!important}.hero-art:hover{transform:none}.hero-photo img{transition:none}}
+
+/* DIRECTION ARTISTIQUE A — CINÉMATIQUE PREMIUM */
+:root{--bg:#070708;--surface:#111113;--surface-2:#19191c;--ink:#faf8f6;--muted:#b0a9a7;--line:rgba(255,255,255,.105);--lime:#ed343d;--lime-soft:#ff737a;--shadow:0 32px 100px rgba(0,0,0,.55)}
+body{background:radial-gradient(ellipse at 78% 5%,rgba(237,52,61,.16),transparent 34rem),radial-gradient(ellipse at 5% 58%,rgba(90,15,22,.16),transparent 32rem),#070708}
+.hero{padding-top:clamp(58px,8vw,112px)!important;padding-bottom:58px!important}
+.hero-art{min-height:clamp(490px,55vw,690px)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:4px 34px 4px 34px!important;background:#170d0e!important;box-shadow:0 35px 100px rgba(0,0,0,.55),0 0 70px rgba(237,52,61,.11)!important}
+.hero-art:before{inset:18px!important;border-radius:0 22px 0 22px!important;border-color:rgba(255,255,255,.26)!important}
+.hero-photo img{object-position:center 19%!important;filter:saturate(.82) contrast(1.08)!important}
+.hero-art:after{right:-25px!important;color:rgba(255,255,255,.16)!important}
+.hero-photo .art-note{background:rgba(7,7,8,.72)!important;border-color:rgba(255,255,255,.22)!important;letter-spacing:.2em!important}
+.hero-tagline{font:700 clamp(1.15rem,2vw,1.55rem)/1.2 Manrope,Arial,sans-serif!important;letter-spacing:.035em!important;color:#fff!important;margin:-10px 0 20px!important}
+.hero-signature{color:#f0b4b6!important;font-size:.9rem!important;letter-spacing:.07em!important}
+h1{font-size:clamp(5rem,10.5vw,10rem)!important;letter-spacing:-.11em!important}
+section{padding:clamp(76px,9vw,118px) 0!important}
+.section-top{margin-bottom:46px!important}
+.kicker{color:#ff777d!important}
+h2{letter-spacing:-.075em!important}
+.bio-grid>div:first-child{font-size:1.04rem;line-height:2.05}
+.bio-card,.music-card,.contact-card,.placeholder{border-radius:4px 24px 4px 24px!important;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012))!important}
+.music-card{min-height:300px!important;padding:30px!important}
+.music-card h3{font-size:1.8rem!important}
+.music-icon{border-radius:50%!important;background:rgba(237,52,61,.13)!important;box-shadow:0 0 35px rgba(237,52,61,.12)}
+.video-showcase{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 75%)}
+.video-feature{min-height:310px!important;border-color:rgba(237,52,61,.38)!important}
+.video-label{display:inline-flex;align-self:flex-start;margin-bottom:14px;padding:7px 11px;border:1px solid rgba(237,52,61,.42);border-radius:999px;color:#ff9a9f;font-size:.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.video-coming{min-height:310px!important;cursor:default!important;opacity:.88}
+.video-coming .symbol{color:rgba(255,255,255,.55)!important}
+.photo-gallery{border-radius:4px 28px 4px 28px!important}
+footer{background:rgba(0,0,0,.2)}
+@media(max-width:720px){
+ .hero{padding-top:36px!important}
+ .hero-art{min-height:clamp(330px,105vw,500px)!important;border-radius:4px 25px 4px 25px!important}
+ .hero-art:before{inset:11px!important}
+ .hero-photo img{object-position:center 18%!important}
+ .music-card{min-height:235px!important}
+ .video-feature,.video-coming{min-height:230px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-art{animation:cinemaFloat 8s ease-in-out infinite}
+ .hero-photo img{animation:cinemaImage 1.2s cubic-bezier(.2,.75,.2,1) both}
+ .music-card,.contact-card,.bio-card,.placeholder{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .45s,background .35s}
+ .video-coming:hover{transform:translateY(-4px)}
+}
+@keyframes cinemaFloat{0%,100%{box-shadow:0 35px 100px rgba(0,0,0,.55),0 0 55px rgba(237,52,61,.08)}50%{box-shadow:0 42px 110px rgba(0,0,0,.62),0 0 78px rgba(237,52,61,.17)}}
+@keyframes cinemaImage{from{opacity:.55;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero-art{animation:none!important}.hero-photo img{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -178,13 +225,13 @@ button.photo-gallery{width:100%;cursor:zoom-in;text-align:left;color:var(--ink)}
       <p class="muted" style="margin-top:20px;font-size:.9rem">Chaque titre raconte un morceau d’histoire. Retrouve les sorties et nouveautés sur les plateformes.</p>
     </div>
   </section>
-  <section id="videos">
+  <section id="videos" class="video-showcase">
     <div class="wrap">
-      <div class="section-top"><div><div class="kicker">À regarder</div><h2>Vidéos & clips</h2></div></div>
+      <div class="section-top"><div><div class="kicker">L'univers en mouvement</div><h2>Vidéos & clips</h2></div><p class="muted">Les prochaines images raconteront la suite de l'histoire.</p></div>
       <div class="media-grid">
-        <a class="placeholder visual visual-one" href="https://www.youtube.com/@bedoff57" target="_blank" rel="noopener"><div class="symbol">▶</div><strong>Chaîne YouTube officielle</strong><p>Retrouve les clips et vidéos de Bedoff57 ↗</p></a>
-        <a class="placeholder visual visual-two" href="https://www.youtube.com/@bedoff57" target="_blank" rel="noopener"><div class="symbol">♫</div><strong>Musique & coulisses</strong><p>Visite ma chaîne YouTube ↗</p></a>
-        <a class="placeholder visual visual-three" href="https://www.youtube.com/@bedoff57" target="_blank" rel="noopener"><div class="symbol">✦</div><strong>Actualités vidéo</strong><p>Abonne-toi à la chaîne YouTube ↗</p></a>
+        <a class="placeholder visual visual-one video-feature" href="https://www.youtube.com/@bedoff57" target="_blank" rel="noopener"><div class="symbol">▶</div><span class="video-label">Chaîne officielle</span><strong>BEDOFF57 sur YouTube</strong><p>Découvrir la chaîne et suivre les prochaines publications ↗</p></a>
+        <article class="placeholder visual visual-two video-coming"><div class="symbol">✦</div><span class="video-label">Prochainement</span><strong>Clips officiels</strong><p>Les clips seront ajoutés ici dès leur publication.</p></article>
+        <article class="placeholder visual visual-three video-coming"><div class="symbol">♫</div><span class="video-label">Prochainement</span><strong>Dans les coulisses</strong><p>Studio, création et moments autour de la musique.</p></article>
       </div>
     </div>
   </section>
