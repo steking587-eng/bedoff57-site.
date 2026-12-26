@@ -307,9 +307,33 @@ footer{padding:38px 0!important;letter-spacing:.05em}.scroll-progress{position:f
 @media(max-width:520px){.gallery-grid{gap:10px;grid-auto-rows:190px}.gallery-item{border-radius:15px}.gallery-item.gallery-main{grid-row:span 1}.gallery-caption{left:13px;bottom:13px}.gallery-caption strong{font-size:1rem}.gallery-caption small{font-size:.55rem}.gallery-zoom{right:10px;bottom:10px;width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.gallery-item,.gallery-item img,.gallery-zoom{transition:none!important}}
 
+
+/* EFFETS VISUELS CINÉMATIQUES — BEDOFF57 */
+body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.65;background:radial-gradient(ellipse at var(--glow-x,50%) var(--glow-y,35%),rgba(239,55,64,.12),transparent 24%),radial-gradient(ellipse at 78% 68%,rgba(123,83,255,.09),transparent 28%);transition:background-position .2s ease}
+.cinema-atmosphere{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.cinema-atmosphere:before,.cinema-atmosphere:after{content:"";position:absolute;width:38vw;height:38vw;min-width:260px;min-height:260px;border-radius:50%;filter:blur(85px);opacity:.12;animation:ambientDrift 18s ease-in-out infinite alternate}
+.cinema-atmosphere:before{top:8%;left:-15%;background:#ed343d}
+.cinema-atmosphere:after{right:-17%;bottom:5%;background:#7855ff;animation-delay:-8s}
+.hero-photo{isolation:isolate}
+.portrait-light-sweep{position:absolute;inset:-30% -80%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 49%,rgba(239,55,64,.12) 51%,transparent 58%);transform:translateX(-70%) rotate(8deg);mix-blend-mode:screen;animation:portraitSweep 9s ease-in-out 2s infinite}
+.hero-photo .art-note{box-shadow:0 8px 35px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.17) 50%,transparent 65%);transform:translateX(-130%);transition:transform .75s ease}
+.btn:hover:after{transform:translateX(130%)}
+.bio-card,.music-card,.contact-card,.gallery-item,.placeholder{box-shadow:0 12px 34px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.035)}
+.music-card:hover,.bio-card:hover,.contact-card:hover,.placeholder:hover{box-shadow:0 22px 55px rgba(0,0,0,.3),0 0 32px rgba(239,55,64,.075),inset 0 1px 0 rgba(255,255,255,.08)}
+.section-top h2{position:relative;text-shadow:0 8px 35px rgba(239,55,64,.08)}
+.kicker:before{content:"";display:inline-block;width:20px;height:1px;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.scroll-progress{height:3px!important;filter:drop-shadow(0 0 7px rgba(239,55,64,.7))}
+@keyframes ambientDrift{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(8vw,5vh,0) scale(1.18)}}
+@keyframes portraitSweep{0%,58%{transform:translateX(-75%) rotate(8deg);opacity:0}68%{opacity:1}88%,100%{transform:translateX(75%) rotate(8deg);opacity:0}}
+@media(max-width:720px){.cinema-atmosphere:before,.cinema-atmosphere:after{filter:blur(65px);opacity:.09}.portrait-light-sweep{animation-duration:13s}.btn:after{display:none}}
+@media(prefers-reduced-motion:reduce){.cinema-atmosphere:before,.cinema-atmosphere:after,.portrait-light-sweep{animation:none!important}.btn:after{display:none}body:after{transition:none}}
+
 </style>
 </head>
 <body>
+<div class="cinema-atmosphere" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
@@ -330,7 +354,7 @@ footer{padding:38px 0!important;letter-spacing:.05em}.scroll-progress{position:f
       <p class="hero-signature">Plus qu’un artiste, une voix, une vision.</p>
       <div class="actions"><a class="btn spotify-btn" href="https://open.spotify.com/artist/6a7u6HQj8eYpTXrhx6Gkun?si=29ZO9zDeTDmliLA-xf_jog&utm_source=copy-link" target="_blank" rel="noopener" aria-label="Écouter Bedoff57 sur Spotify"><span class="spotify-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 8.1c4.6-1.4 10.2-.8 14.2 1.7M6.1 12c3.8-1.1 8.7-.6 12 1.4M7.1 15.7c3.1-.8 6.9-.4 9.5 1.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="spotify-label"><small>Écouter sur</small><strong>Spotify ↗</strong></span></a><a class="btn apple-music-btn" href="https://music.apple.com/cd/artist/bedoff57/6811680777?l=fr-FR" target="_blank" rel="noopener" aria-label="Écouter Bedoff57 sur Apple Music"><span class="apple-music-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14.6 4.4v11.2a3.2 3.2 0 1 1-1.8-2.9V7.1l7-1.6v8.2a3.2 3.2 0 1 1-1.8-2.9V3.2L14.6 4.4Z" fill="currentColor"/></svg></span><span class="apple-music-label"><small>Disponible sur</small><strong>Apple Music</strong></span></a><a class="btn secondary" href="#contact">Me contacter</a></div>
     </div>
-    <div class="hero-art hero-photo" role="img" aria-label="Photo de Bedoff57"><img src="images/IMG_0971%20(1).JPG" alt="Bedoff57, artiste musicien" loading="eager" fetchpriority="high" decoding="sync" /><div class="art-note">BEDOFF57 · La voix du maître</div></div>
+    <div class="hero-art hero-photo" role="img" aria-label="Photo de Bedoff57"><span class="portrait-light-sweep" aria-hidden="true"></span><img src="images/IMG_0971%20(1).JPG" alt="Bedoff57, artiste musicien" loading="eager" fetchpriority="high" decoding="sync" /><div class="art-note">BEDOFF57 · La voix du maître</div></div>
   </section>
   <section id="bio">
     <div class="wrap">
@@ -436,6 +460,13 @@ lightbox?.addEventListener('click',e=>{if(e.target===lightbox)closePortrait();})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lightbox?.classList.contains('open'))closePortrait();});
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+const glowPointer = (event) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.style.setProperty('--glow-x', (event.clientX / window.innerWidth * 100) + '%');
+  document.documentElement.style.setProperty('--glow-y', (event.clientY / window.innerHeight * 100) + '%');
+};
+if (window.matchMedia('(pointer:fine)').matches) window.addEventListener('pointermove', glowPointer, {passive:true});
 
 const progressBar = document.querySelector('.scroll-progress');
 const updateProgress = () => {
